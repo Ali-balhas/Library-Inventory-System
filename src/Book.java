@@ -1,7 +1,9 @@
+import java.util.Objects;
+
 public class Book {
     private String title , author  , genre ;
     int year;
-    public Book(){};
+//    public Book(){};
 
     public Book(String title, String author, int year, String genre) {
         this.title = title;
@@ -34,5 +36,17 @@ public class Book {
                 ", year='" + year + '\'' +
                 ", genre='" + genre + '\'' +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Book book = (Book) o;
+        return year == book.year && Objects.equals(title, book.title) && Objects.equals(author, book.author);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(title, author, year);
     }
 }
