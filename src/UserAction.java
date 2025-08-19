@@ -9,7 +9,7 @@ public enum UserAction {
     COUNT_BOOKS_BY_GENRE(new Action(8 , "Count by genre")),
     EXIT(new Action(9 , "Exit"));
 
-    private Action action ;
+    private final Action action ;
 
     UserAction(Action action) {
         this.action = action;

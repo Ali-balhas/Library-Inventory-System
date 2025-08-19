@@ -82,14 +82,11 @@ public class LibraryManager {
 
     public List<Book> sort(SortOption option) {
 //        option = option.toLowerCase();
-        return books.stream().sorted((b1, b2) -> {
+        return books.stream().sorted((b1, b2) -> switch (option) {
+            case TITLE -> b1.getTitle().compareToIgnoreCase(b2.getTitle());
+            case AUTHOR -> b1.getAuthor().compareToIgnoreCase(b2.getAuthor());
+            case YEAR -> Integer.compare(b1.getYear(), b2.getYear());
 
-            return switch (option) {
-                case TITLE -> b1.getTitle().compareToIgnoreCase(b2.getTitle());
-                case AUTHOR -> b1.getAuthor().compareToIgnoreCase(b2.getAuthor());
-                case YEAR -> Integer.compare(b1.getYear(), b2.getYear());
-
-            };
         }).collect(Collectors.toList());
 
 
